@@ -79,67 +79,25 @@ function renderGarages() {
 /* ---------- horizontal pit lane: wheel, keys, minimap ---------- */
 
 function wireLane() {
-  const lane = $<HTMLElement>("#lane");
-  if (!lane) return;
-  const wide = () => matchMedia("(min-width: 700px)").matches;
-
-  lane.addEventListener(
-    "wheel",
-    (e) => {
-      if (!wide() || e.ctrlKey) return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        lane.scrollBy({ left: e.deltaY * 1.1 });
-      }
-    },
-    { passive: false },
-  );
-
   const garages = [...document.querySelectorAll<HTMLElement>("[data-garage]")];
-  const step = (dir: 1 | -1) => {
-    const mid = lane.scrollLeft + lane.clientWidth / 2;
-    const all = [lane.querySelector<HTMLElement>(".entry")!, ...garages, lane.querySelector<HTMLElement>(".exit")!];
-    const centers = all.map((el) => el.offsetLeft + el.offsetWidth / 2);
-    let cur = 0;
-    centers.forEach((c, i) => {
-      if (Math.abs(c - mid) < Math.abs(centers[cur] - mid)) cur = i;
-    });
-    const target = Math.max(0, Math.min(all.length - 1, cur + dir));
-    const el = all[target];
-    lane.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - lane.clientWidth / 2, behavior: "smooth" });
-  };
-  addEventListener("keydown", (e) => {
-    if (!wide() || (e.target as HTMLElement).closest("input,textarea")) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown") (e.preventDefault(), step(1));
-    if (e.key === "ArrowLeft" || e.key === "PageUp") (e.preventDefault(), step(-1));
-  });
-
-  // Anchor links scroll the lane sideways instead of jumping.
-  document.addEventListener("click", (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!a || !wide()) return;
-    const el = document.querySelector<HTMLElement>(a.getAttribute("href")!);
-    if (!el || !lane.contains(el)) return;
-    e.preventDefault();
-    const target = el.id === "garages" ? garages[0] : el;
-    lane.scrollTo({ left: target.offsetLeft + target.offsetWidth / 2 - lane.clientWidth / 2, behavior: "smooth" });
-  });
-
   const car = $<HTMLElement>("[data-map-car]");
   const stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")];
   const onScroll = () => {
-    const max = lane.scrollWidth - lane.clientWidth;
-    const t = max > 0 ? lane.scrollLeft / max : 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const t = max > 0 ? scrollY / max : 0;
     if (car) car.style.setProperty("--t", t.toFixed(4));
-    const mid = lane.scrollLeft + lane.clientWidth / 2;
+    // the garage under the middle of the screen is "on track"
+    const mid = innerHeight / 2;
     let active = 0;
     garages.forEach((g, i) => {
-      if (mid >= g.offsetLeft && mid < g.offsetLeft + g.offsetWidth) active = i + 1;
+      const r = g.getBoundingClientRect();
+      if (mid >= r.top && mid < r.bottom && active === 0) active = i + 1;
     });
     stops.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.stop) === active));
     garages.forEach((g, i) => g.classList.toggle("is-active", i + 1 === active));
   };
-  lane.addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
   onScroll();
 }
 

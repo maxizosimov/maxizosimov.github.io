@@ -25,8 +25,8 @@
   --hud: 52px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* vertical bands of the scene */
-  --upper: 13%;
-  --bay: 50%;
+  --upper: 12%;
+  --bay: 56%;
 }
 
 *,
@@ -35,9 +35,9 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  height: 100%;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--hud);
 }
 
 body {
@@ -46,7 +46,6 @@ body {
   color: var(--text);
   font: 400 15px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
 }
 
 a {
@@ -167,20 +166,11 @@ a {
   margin-right: 4px;
 }
 
-/* ---------- the lane (horizontal scroller) ---------- */
+/* ---------- the lane: rows of garages, top to bottom ---------- */
 
 .lane {
-  position: fixed;
-  inset: var(--hud) 0 0;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
+  padding-top: var(--hud);
   outline: none;
-}
-.lane::-webkit-scrollbar {
-  display: none;
 }
 /* asphalt under everything, painted on each section so it scrolls with them */
 .entry,
@@ -193,32 +183,35 @@ a {
     #16171a 100%
   );
 }
-/* pit wall in the foreground */
+/* pit wall at the foot of the lane */
 .wall {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
   height: 56px;
-  pointer-events: none;
-  z-index: 3;
   background:
     linear-gradient(#34363d, #34363d) top / 100% 3px no-repeat,
     linear-gradient(#141518, #0c0d0f);
 }
 
 .garages {
-  display: flex;
-  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1360px) {
+  .garages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .garage:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+  }
 }
 
 /* ---------- pit entry ---------- */
 
 .entry {
   position: relative;
-  flex: none;
-  width: max(560px, 62vw);
-  height: 100%;
+  height: min(86vh, 820px);
+  min-height: 560px;
 }
 .entry__facade {
   position: absolute;
@@ -318,8 +311,7 @@ a {
 
 /* the white pit-lane line along the apron */
 .entry::after,
-.garage::after,
-.exit::after {
+.garage::after {
   content: "";
   position: absolute;
   left: 0;
@@ -333,9 +325,7 @@ a {
 
 .garage {
   position: relative;
-  flex: none;
-  width: clamp(520px, 44vw, 700px);
-  height: 100%;
+  height: clamp(500px, 64vh, 600px);
   display: grid;
   grid-template-rows: var(--upper) var(--bay) 1fr;
 }
@@ -663,10 +653,8 @@ a {
 
 .exit {
   position: relative;
-  flex: none;
-  width: max(560px, 56vw);
-  height: 100%;
-  padding: 6% clamp(24px, 6vw, 96px) 0;
+  padding: 72px clamp(24px, 6vw, 96px) 120px;
+  background: none;
 }
 .exit__light {
   display: inline-flex;
@@ -753,6 +741,18 @@ a {
 
 /* ---------- small screens: same lane, swiped ---------- */
 
+@media (max-width: 1100px) {
+  .garages {
+    grid-template-columns: 1fr;
+  }
+  .garage,
+  .garage:last-child:nth-child(odd) {
+    max-width: 760px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
 @media (max-width: 860px) {
   .clocks {
     display: none;
@@ -772,14 +772,8 @@ a {
     --upper: 9%;
     --bay: 54%;
   }
-  .lane {
-    scroll-snap-type: x mandatory;
-  }
-  .entry,
-  .garage,
-  .exit {
-    scroll-snap-align: center;
-    width: 92vw;
+  .garage {
+    height: 560px;
   }
   .entry__sign {
     right: 24px;
