@@ -656,3 +656,82 @@ a {
     gap: 18px;
   }
 }
+
+/* ---------- the descent: a sticky scene driven by scroll ---------- */
+
+.descent {
+  position: relative;
+  height: 600vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #070a14;
+}
+.stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage .car__num {
+  font: 800 40px/1 var(--display);
+}
+.stage .car__name {
+  font: 700 17px/1 var(--display);
+  letter-spacing: 0.12em;
+}
+.light circle {
+  fill: #241515;
+}
+.light.on circle {
+  fill: var(--red);
+  filter: drop-shadow(0 0 6px rgba(225, 6, 0, 0.9));
+}
+.trick {
+  font: 700 30px/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: #fff;
+}
+.cap {
+  position: absolute;
+  left: clamp(20px, 6vw, 96px);
+  top: calc(var(--hud) + 9vh);
+  margin: 0;
+  max-width: 22ch;
+  font: 800 clamp(30px, 4.4vw, 64px) / 0.95 var(--display);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  pointer-events: none;
+}
+.cap.is-on {
+  opacity: 1;
+  transform: none;
+}
+.cap .start__lede {
+  margin-left: 0;
+}
+.cap--title {
+  top: calc(var(--hud) + 8vh);
+  bottom: auto;
+  max-width: none;
+  font: inherit;
+  text-transform: none;
+}
+.cap--end {
+  top: calc(var(--hud) + 8vh);
+  bottom: auto;
+  max-width: none;
+  font: inherit;
+  text-transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap {
+    transition: none;
+  }
+}

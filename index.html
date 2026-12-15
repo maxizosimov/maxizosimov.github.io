@@ -31,19 +31,21 @@
     </header>
 
     <main>
-      <section class="start" aria-labelledby="start-title">
-        <div class="gantry" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <p class="kicker">Starting grid · <span data-count></span> cars</p>
-        <h1 id="start-title" class="start__title">Max Izosimov</h1>
-        <p class="start__lede">
-          Data science and AI engineering, between Boston and Stockholm. Every car on this grid is a project I
-          actually run. On pole: a fresh AI paper, printed every hour.
-        </p>
-        <div class="start__actions">
-          <a class="btn btn--paper" href="/Newsletter/">Read today's paper <span aria-hidden="true">→</span></a>
-          <a class="btn" href="#grid">See the grid <span aria-hidden="true">↓</span></a>
+      <section class="descent" data-descent aria-labelledby="start-title">
+        <div class="stage">
+          <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+          <div class="cap cap--title" data-show="0,0.06">
+            <p class="kicker">Drop in · scroll</p>
+            <h1 id="start-title" class="start__title">Max Izosimov</h1>
+            <p class="start__lede">Data science and AI engineering, between Boston and Stockholm.</p>
+          </div>
+          <p class="cap" data-show="0.14,0.3">Born in Stockholm. Raised on skis.</p>
+          <p class="cap" data-show="0.36,0.52">Builds AI tools for a living.</p>
+          <p class="cap" data-show="0.58,0.74">Formula&nbsp;1 every Sunday.</p>
+          <div class="cap cap--end" data-show="0.95,1">
+            <h2 class="start__title">Lights out.</h2>
+            <p class="start__lede">And away we go. The grid is below <span aria-hidden="true">↓</span></p>
+          </div>
         </div>
       </section>
 

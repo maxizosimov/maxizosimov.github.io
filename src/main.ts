@@ -1,5 +1,6 @@
 import "./style.css";
 import { carSVG } from "./car";
+import { mountDescent } from "./descent";
 import { PROJECTS, STATUS_LABEL, type Project } from "./projects";
 
 const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel);
@@ -122,7 +123,7 @@ function details() {
 
 renderGrid();
 loadPaper();
-lightsOut();
+mountDescent();
 tickClocks();
 setInterval(tickClocks, 15_000);
 details();
