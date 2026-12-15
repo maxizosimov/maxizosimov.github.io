@@ -2,12 +2,127 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-Themed Personal Portfolio Website</title>
+    <title>Max Izosimov</title>
+    <meta name="description" content="Max Izosimov builds AI tools, predictors and a daily AI paper." />
+    <meta name="theme-color" content="#0C0D0F" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Saira+Condensed:wght@500;600;700;800&display=swap"
+    />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="mark" href="/" aria-label="Max Izosimov, home">
+        <span class="mark__name">Max Izosimov</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#paper">Paper</a>
+        <a href="#grid">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="clocks mono" aria-label="Local times">
+        <span><abbr title="Boston">BOS</abbr> <time data-tz="America/New_York">--:--</time></span>
+        <span><abbr title="Stockholm">STO</abbr> <time data-tz="Europe/Stockholm">--:--</time></span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="label reveal">Data science · AI engineering · Boston / Stockholm</p>
+          <h1 id="hero-title" class="hero__title reveal">
+            I build things that read the world and make a call on&nbsp;it.
+          </h1>
+          <p class="hero__lede reveal">
+            A daily AI paper written by local models. Predictors for Formula&nbsp;1 and hockey that commit
+            to a pick before the lights go out. Tools for agents, desktops and interview prep. Everything
+            here is something I actually run.
+          </p>
+        </div>
+
+        <aside id="paper" class="paper reveal" aria-labelledby="paper-title">
+          <div class="paper__head">
+            <span class="live"><span class="live__dot" aria-hidden="true"></span>Live</span>
+            <span class="mono paper__stamp" data-paper-stamp>Today's edition</span>
+          </div>
+          <h2 id="paper-title" class="paper__title">The Paper</h2>
+          <p class="paper__sub">An AI briefing, refreshed every hour. Only the stories that matter.</p>
+          <ol class="paper__list" data-paper-list>
+            <li class="paper__empty">Loading today's front page…</li>
+          </ol>
+          <a class="paper__cta" href="/Newsletter/">
+            Read today's paper <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+      </section>
+
+      <section id="grid" class="grid" aria-labelledby="grid-title">
+        <div class="section-head">
+          <h2 id="grid-title" class="section-title">Starting grid</h2>
+          <p class="mono section-meta" data-grid-meta></p>
+        </div>
+        <div class="tower" role="table" aria-label="Projects">
+          <div class="tower__row tower__row--head" role="row">
+            <span role="columnheader">Pos</span>
+            <span role="columnheader">Project</span>
+            <span role="columnheader" class="col-what">What it does</span>
+            <span role="columnheader" class="col-stack">Built with</span>
+            <span role="columnheader">Status</span>
+          </div>
+          <div data-tower></div>
+        </div>
+        <p class="legend mono">
+          <span><i class="dot dot--live"></i>Live</span>
+          <span><i class="dot dot--run"></i>Running</span>
+          <span><i class="dot dot--build"></i>In the garage</span>
+        </p>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title">Driver</h2>
+        <div class="about__body">
+          <p class="about__lead">
+            Born and raised in Stockholm, based in Boston. I studied data science at Northeastern and work
+            as a software engineer at an early-stage AI startup, turning messy healthcare and financial data
+            into something people can act on.
+          </p>
+          <p>
+            Most of my work sits where models meet product: wiring LLMs into real workflows, benchmarking
+            document models, and building small, local-first tools that don't need anyone's API key. Off the
+            clock it's Formula&nbsp;1 on Sundays, hockey stats on weeknights, and side projects that usually
+            start as "how hard could it be".
+          </p>
+        </div>
+        <dl class="telemetry mono">
+          <div><dt>Home</dt><dd>Stockholm</dd></div>
+          <div><dt>Base</dt><dd>Boston</dd></div>
+          <div><dt>Focus</dt><dd>LLM tooling, evaluation</dd></div>
+          <div><dt>Weekends</dt><dd>F1, hockey</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <h2 class="footer__title">Box box.</h2>
+      <p class="footer__sub">Want to talk about a project, a role or Sunday's race?</p>
+      <ul class="footer__links">
+        <li><a href="mailto:maxizosimov@gmail.com">Email</a></li>
+        <li><a href="https://github.com/maxizosimov" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/maxim-izosimov/" rel="me">LinkedIn</a></li>
+      </ul>
+      <p class="footer__meta mono">
+        <span>© <span data-year></span> Max Izosimov</span>
+        <span data-lap></span>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
