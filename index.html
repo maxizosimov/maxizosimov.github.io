@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Max Izosimov</title>
-    <meta name="description" content="Max Izosimov builds AI tools, predictors and a daily AI paper." />
-    <meta name="theme-color" content="#0C0D0F" />
+    <meta name="description" content="Max Izosimov's pit lane: one garage per project, starting with a daily AI paper." />
+    <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,113 +15,56 @@
     />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#garages">Skip to the garages</a>
 
-    <header class="topbar">
-      <a class="mark" href="/" aria-label="Max Izosimov, home">
-        <span class="mark__name">Max Izosimov</span>
-      </a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#paper">Paper</a>
-        <a href="#grid">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    <header class="hud">
+      <a class="mark" href="/" aria-label="Max Izosimov, home">Max Izosimov</a>
+      <nav class="map" aria-label="Garages" data-map></nav>
       <div class="clocks mono" aria-label="Local times">
         <span><abbr title="Boston">BOS</abbr> <time data-tz="America/New_York">--:--</time></span>
         <span><abbr title="Stockholm">STO</abbr> <time data-tz="Europe/Stockholm">--:--</time></span>
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__copy">
-          <p class="label reveal">Data science · AI engineering · Boston / Stockholm</p>
-          <h1 id="hero-title" class="hero__title reveal">
-            I build things that read the world and make a call on&nbsp;it.
-          </h1>
-          <p class="hero__lede reveal">
-            A daily AI paper written by local models. Predictors for Formula&nbsp;1 and hockey that commit
-            to a pick before the lights go out. Tools for agents, desktops and interview prep. Everything
-            here is something I actually run.
+    <main class="lane" id="lane" tabindex="-1">
+      <section class="entry" aria-labelledby="entry-title">
+        <div class="entry__facade" aria-hidden="true"></div>
+        <div class="entry__sign">
+          <p class="kicker">Pit lane · <span data-count></span> garages</p>
+          <h1 id="entry-title" class="entry__title">Max<br />Izosimov</h1>
+          <p class="entry__lede">
+            Data science and AI engineering, between Boston and Stockholm. Every garage on this lane is a
+            project I actually run. The first one prints a fresh AI paper every hour.
           </p>
-        </div>
-
-        <aside id="paper" class="paper reveal" aria-labelledby="paper-title">
-          <div class="paper__head">
-            <span class="live"><span class="live__dot" aria-hidden="true"></span>Live</span>
-            <span class="mono paper__stamp" data-paper-stamp>Today's edition</span>
+          <div class="entry__actions">
+            <a class="btn btn--paper" href="/Newsletter/">Read today's paper <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#garages" data-go-first>Walk the pit lane <span aria-hidden="true">→</span></a>
           </div>
-          <h2 id="paper-title" class="paper__title">The Paper</h2>
-          <p class="paper__sub">An AI briefing, refreshed every hour. Only the stories that matter.</p>
-          <ol class="paper__list" data-paper-list>
-            <li class="paper__empty">Loading today's front page…</li>
-          </ol>
-          <a class="paper__cta" href="/Newsletter/">
-            Read today's paper <span aria-hidden="true">→</span>
-          </a>
-        </aside>
+        </div>
+        <div class="speed" aria-hidden="true">
+          <span class="speed__sign">80</span>
+          <span class="speed__label">Pit speed</span>
+        </div>
       </section>
 
-      <section id="grid" class="grid" aria-labelledby="grid-title">
-        <div class="section-head">
-          <h2 id="grid-title" class="section-title">Starting grid</h2>
-          <p class="mono section-meta" data-grid-meta></p>
-        </div>
-        <div class="tower" role="table" aria-label="Projects">
-          <div class="tower__row tower__row--head" role="row">
-            <span role="columnheader">Pos</span>
-            <span role="columnheader">Project</span>
-            <span role="columnheader" class="col-what">What it does</span>
-            <span role="columnheader" class="col-stack">Built with</span>
-            <span role="columnheader">Status</span>
-          </div>
-          <div data-tower></div>
-        </div>
-        <p class="legend mono">
-          <span><i class="dot dot--live"></i>Live</span>
-          <span><i class="dot dot--run"></i>Running</span>
-          <span><i class="dot dot--build"></i>In the garage</span>
+      <div id="garages" class="garages" data-garages></div>
+
+      <section class="exit" id="contact" aria-labelledby="exit-title">
+        <div class="exit__light" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
+        <h2 id="exit-title" class="exit__title">Box box.</h2>
+        <p class="exit__about">
+          Born in Stockholm, based in Boston. I studied data science at Northeastern and build AI tools for a
+          living. Formula&nbsp;1 on Sundays, hockey stats on weeknights.
         </p>
-      </section>
-
-      <section id="about" class="about" aria-labelledby="about-title">
-        <h2 id="about-title" class="section-title">Driver</h2>
-        <div class="about__body">
-          <p class="about__lead">
-            Born and raised in Stockholm, based in Boston. I studied data science at Northeastern and work
-            as a software engineer at an early-stage AI startup, turning messy healthcare and financial data
-            into something people can act on.
-          </p>
-          <p>
-            Most of my work sits where models meet product: wiring LLMs into real workflows, benchmarking
-            document models, and building small, local-first tools that don't need anyone's API key. Off the
-            clock it's Formula&nbsp;1 on Sundays, hockey stats on weeknights, and side projects that usually
-            start as "how hard could it be".
-          </p>
-        </div>
-        <dl class="telemetry mono">
-          <div><dt>Home</dt><dd>Stockholm</dd></div>
-          <div><dt>Base</dt><dd>Boston</dd></div>
-          <div><dt>Focus</dt><dd>LLM tooling, evaluation</dd></div>
-          <div><dt>Weekends</dt><dd>F1, hockey</dd></div>
-        </dl>
+        <ul class="exit__links">
+          <li><a class="btn" href="mailto:maxizosimov@gmail.com">Email</a></li>
+          <li><a class="btn" href="https://github.com/maxizosimov" rel="me">GitHub</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/maxim-izosimov/" rel="me">LinkedIn</a></li>
+        </ul>
+        <p class="exit__meta mono"><span>© <span data-year></span></span><span data-lap></span></p>
       </section>
     </main>
-
-    <footer id="contact" class="footer">
-      <h2 class="footer__title">Box box.</h2>
-      <p class="footer__sub">Want to talk about a project, a role or Sunday's race?</p>
-      <ul class="footer__links">
-        <li><a href="mailto:maxizosimov@gmail.com">Email</a></li>
-        <li><a href="https://github.com/maxizosimov" rel="me">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/maxim-izosimov/" rel="me">LinkedIn</a></li>
-      </ul>
-      <p class="footer__meta mono">
-        <span>© <span data-year></span> Max Izosimov</span>
-        <span data-lap></span>
-      </p>
-    </footer>
+    <div class="wall" aria-hidden="true"></div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
