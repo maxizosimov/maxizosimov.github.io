@@ -1,10 +1,10 @@
-// An original side-profile drawing of a modern F1 car, facing right, with a generated livery.
-// viewBox is 1000 x 220; the ground line is y = 200.
+// An original top-down drawing of a modern F1 car, nose up, with a generated livery.
+// viewBox is 200 x 480.
 
 export interface Livery {
   base: string; // main body colour
-  second: string; // wings, endplates, livery shapes
-  accent: string; // pinstripe, number, small details
+  second: string; // wings and livery shapes
+  accent: string; // pinstripes, number, helmet
   pattern: "sweep" | "split" | "band" | "chevron";
   /** Tyre compound stripe colour. */
   tyre: string;
@@ -12,133 +12,104 @@ export interface Livery {
 
 let uid = 0;
 
+// Nose, chassis, sidepods (coke-bottle taper) and engine cover as one outline.
 const BODY =
-  "M120 176 L122 146 C170 132 262 100 336 72 L364 58 L404 58 L412 90 L448 96 L560 98 " +
-  "C650 104 770 126 880 145 L948 153 L948 161 L880 164 C790 166 700 166 636 166 " +
-  "C600 167 584 160 552 154 C480 150 340 168 250 177 Z";
+  "M92 40 L108 40 L114 120 L118 170 L134 206 L160 222 L164 300 L150 350 L124 382 L118 422 " +
+  "L82 422 L76 382 L50 350 L36 300 L40 222 L66 206 L82 170 L86 120 Z";
 
-function patternShapes(p: Livery["pattern"], second: string, accent: string): string {
+function pattern(p: Livery["pattern"], second: string, accent: string): string {
   switch (p) {
     case "sweep":
-      return `<path d="M300 40 L420 40 L250 200 L130 200 Z" fill="${second}"/>
-              <path d="M430 40 L452 40 L282 200 L260 200 Z" fill="${accent}"/>
-              <path d="M700 90 C780 120 860 140 960 150 L960 170 L700 170 Z" fill="${second}"/>`;
+      return `<path d="M0 300 L200 180 L200 250 L0 370 Z" fill="${second}"/>
+              <path d="M0 380 L200 260 L200 272 L0 392 Z" fill="${accent}"/>`;
     case "split":
-      return `<path d="M100 132 C300 128 600 132 960 150 L960 200 L100 200 Z" fill="${second}"/>
-              <path d="M100 126 C300 122 600 126 960 144 L960 150 C600 132 300 128 100 132 Z" fill="${accent}"/>`;
+      return `<rect x="100" y="0" width="100" height="480" fill="${second}"/>
+              <rect x="97" y="0" width="6" height="480" fill="${accent}"/>`;
     case "band":
-      return `<rect x="100" y="120" width="880" height="22" fill="${second}" transform="rotate(3 500 130)"/>
-              <rect x="100" y="146" width="880" height="5" fill="${accent}" transform="rotate(3 500 130)"/>
-              <path d="M760 100 L960 100 L960 200 L700 200 Z" fill="${second}" opacity=".9"/>`;
+      return `<rect x="88" y="0" width="24" height="480" fill="${second}"/>
+              <rect x="84" y="0" width="3" height="480" fill="${accent}"/>
+              <rect x="113" y="0" width="3" height="480" fill="${accent}"/>`;
     case "chevron":
-      return `<path d="M200 40 L330 40 L440 120 L330 200 L200 200 L310 120 Z" fill="${second}"/>
-              <path d="M340 40 L366 40 L476 120 L366 200 L340 200 L450 120 Z" fill="${accent}"/>
-              <path d="M820 120 L960 120 L960 200 L760 200 Z" fill="${second}"/>`;
+      return `<path d="M0 330 L100 250 L200 330 L200 380 L100 300 L0 380 Z" fill="${second}"/>
+              <path d="M0 386 L100 306 L200 386 L200 396 L100 316 L0 396 Z" fill="${accent}"/>
+              <path d="M86 40 L114 40 L116 130 L84 130 Z" fill="${second}"/>`;
   }
 }
 
-function wheel(cx: number, cy: number, r: number, tyre: string): string {
-  const rim = r * 0.58;
-  const spokes = Array.from({ length: 10 }, (_, i) => {
-    const a = (i * Math.PI) / 5;
-    return `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * rim * 0.92).toFixed(1)}" y2="${(cy + Math.sin(a) * rim * 0.92).toFixed(1)}"/>`;
-  }).join("");
-  return `
-    <g class="wheel">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d0d0f"/>
-      <circle cx="${cx}" cy="${cy}" r="${r - 3}" fill="none" stroke="#1d1e22" stroke-width="2"/>
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.78}" fill="none" stroke="${tyre}" stroke-width="3"/>
-      <circle cx="${cx}" cy="${cy}" r="${rim}" fill="#26272c"/>
-      <g stroke="#3a3c43" stroke-width="3">${spokes}</g>
-      <circle cx="${cx}" cy="${cy}" r="${rim * 0.3}" fill="#111"/>
-      <circle cx="${cx}" cy="${cy}" r="${rim * 0.12}" fill="${tyre}"/>
-    </g>`;
+function tyre(x: number, y: number, w: number, h: number, stripe: string): string {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#0d0d0f"/>
+    <rect x="${x + 2}" y="${y + 3}" width="${w - 4}" height="${h - 6}" rx="5" fill="none" stroke="#1f2024" stroke-width="2"/>
+    <rect x="${x < 100 ? x + 2 : x + w - 5}" y="${y + 10}" width="3" height="${h - 20}" rx="1.5" fill="${stripe}"/>`;
 }
 
 export function carSVG(l: Livery, number: string, label: string): string {
   const id = `c${uid++}`;
   const carbon = "#15161a";
   return `
-<svg class="car" viewBox="0 0 1000 220" role="img" aria-label="${label} car, number ${number}">
+<svg class="car" viewBox="0 0 200 480" role="img" aria-label="${label} car, number ${number}">
   <defs>
     <clipPath id="${id}b"><path d="${BODY}"/></clipPath>
-    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
-      <stop offset=".35" stop-color="#fff" stop-opacity=".04"/>
-      <stop offset=".75" stop-color="#000" stop-opacity=".1"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".35"/>
     </linearGradient>
-    <radialGradient id="${id}s" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#000" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0"/>
-    </radialGradient>
   </defs>
 
-  <ellipse cx="520" cy="203" rx="500" ry="14" fill="url(#${id}s)"/>
-
-  <!-- rear wing + beam wing + diffuser -->
-  <path d="M88 150 L150 138" stroke="${carbon}" stroke-width="8"/>
-  <path d="M66 186 L134 160 L134 188 L56 188 Z" fill="${carbon}"/>
-  <rect x="44" y="132" width="78" height="8" rx="2" fill="${carbon}"/>
-  <path d="M42 38 L112 38 L118 122 C112 142 94 152 70 156 L44 120 Z" fill="${l.second}"/>
-  <path d="M42 38 L112 38 L118 122 C112 142 94 152 70 156 L44 120 Z" fill="url(#${id}g)"/>
-  <rect x="30" y="38" width="96" height="11" rx="3" fill="${carbon}"/>
-  <rect x="36" y="54" width="86" height="8" rx="3" fill="${carbon}"/>
-  <path d="M44 70 L110 70" stroke="${l.accent}" stroke-width="4"/>
-
-  <!-- shark fin -->
-  <path d="M364 60 L138 128 L148 134 L372 72 Z" fill="${l.base}"/>
-  <path d="M364 60 L138 128 L148 134 L372 72 Z" fill="#000" opacity=".18"/>
-
-  <!-- floor -->
-  <path d="M118 176 L760 172 L760 184 L118 190 Z" fill="${carbon}"/>
-  <path d="M300 188 L740 182" stroke="${l.accent}" stroke-width="2" opacity=".8"/>
-
   <!-- suspension -->
-  <g stroke="${carbon}" stroke-width="5" stroke-linecap="round">
-    <line x1="600" y1="132" x2="800" y2="140"/>
-    <line x1="610" y1="160" x2="800" y2="158"/>
-    <line x1="120" y1="150" x2="180" y2="142"/>
+  <g stroke="${carbon}" stroke-width="4" stroke-linecap="round">
+    <line x1="88" y1="104" x2="30" y2="98"/><line x1="88" y1="128" x2="30" y2="118"/>
+    <line x1="112" y1="104" x2="170" y2="98"/><line x1="112" y1="128" x2="170" y2="118"/>
+    <line x1="80" y1="360" x2="30" y2="368"/><line x1="120" y1="360" x2="170" y2="368"/>
   </g>
 
-  <path d="M240 150 L640 150 L640 176 L240 182 Z" fill="${carbon}"/>
+  ${tyre(10, 72, 34, 72, l.tyre)}
+  ${tyre(156, 72, 34, 72, l.tyre)}
+  ${tyre(6, 330, 40, 80, l.tyre)}
+  ${tyre(154, 330, 40, 80, l.tyre)}
+
+  <!-- floor -->
+  <path d="M60 200 L140 200 L172 240 L172 340 L150 400 L50 400 L28 340 L28 240 Z" fill="${carbon}"/>
 
   <!-- body + livery -->
   <path d="${BODY}" fill="${l.base}"/>
-  <g clip-path="url(#${id}b)">${patternShapes(l.pattern, l.second, l.accent)}</g>
+  <g clip-path="url(#${id}b)">${pattern(l.pattern, l.second, l.accent)}</g>
   <path d="${BODY}" fill="url(#${id}g)"/>
 
-  <!-- sidepod line, inlet, engine cover vents -->
-  <path d="M566 114 C520 108 380 110 300 126 C276 132 262 144 256 160" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.5"/>
-  <path d="M566 112 L584 114 L580 134 L568 132 Z" fill="#0a0a0c"/>
-  <path d="M250 112 L300 98 M256 120 L306 106 M262 128 L312 114" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+  <!-- sidepod inlets, engine cover spine, airbox -->
+  <path d="M60 214 L76 210 L74 226 L52 230 Z M140 214 L124 210 L126 226 L148 230 Z" fill="#0a0a0c"/>
+  <path d="M100 262 L100 420" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
+  <ellipse cx="100" cy="262" rx="9" ry="7" fill="#0a0a0c"/>
 
-  ${wheel(180, 144, 56, l.tyre)}
-
-  <!-- airbox intake -->
-  <ellipse cx="404" cy="72" rx="7" ry="12" fill="#0a0a0c"/>
-
-  <!-- cockpit, helmet, halo, mirror -->
-  <path d="M446 98 C470 92 530 92 560 100 L560 104 L446 102 Z" fill="#0a0a0c"/>
-  <circle cx="482" cy="86" r="19" fill="${l.accent}"/>
-  <path d="M488 76 C498 78 502 86 500 92 L480 92 C480 84 482 78 488 76 Z" fill="#111" opacity=".9"/>
-  <path d="M468 80 C474 72 486 70 494 72" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
-  <path d="M432 98 C462 58 548 58 594 98" fill="none" stroke="${carbon}" stroke-width="8" stroke-linecap="round"/>
-  <path d="M584 86 L588 102" stroke="${carbon}" stroke-width="6"/>
-  <path d="M600 98 L616 88 L630 90 L628 98" fill="${carbon}"/>
-
-  <!-- number + name -->
-  <text x="250" y="132" class="car__num" fill="${l.accent}">${number}</text>
-  <text x="560" y="150" text-anchor="end" class="car__name" fill="${l.accent}">${label.toUpperCase()}</text>
-  <text x="790" y="146" class="car__num car__num--nose" fill="${l.accent}" transform="rotate(9 790 146)">${number}</text>
-
-  ${wheel(800, 149, 51, l.tyre)}
+  <!-- cockpit, helmet, halo, mirrors -->
+  <path d="M86 186 L114 186 L118 246 L82 246 Z" fill="#0a0a0c"/>
+  <circle cx="100" cy="226" r="13" fill="${l.accent}"/>
+  <path d="M91 222 Q100 212 109 222" stroke="#111" stroke-width="4" fill="none"/>
+  <path d="M82 238 L80 196 Q100 170 120 196 L118 238" fill="none" stroke="${carbon}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 172 L100 190" stroke="${carbon}" stroke-width="5"/>
+  <rect x="58" y="186" width="16" height="7" rx="2" fill="${carbon}"/>
+  <rect x="126" y="186" width="16" height="7" rx="2" fill="${carbon}"/>
 
   <!-- front wing -->
-  <path d="M842 186 L978 184 L980 194 L840 196 Z" fill="${carbon}"/>
-  <path d="M850 176 L968 174 L970 182 L848 184 Z" fill="${l.second}"/>
-  <path d="M866 158 L922 156 L976 192 L862 196 Z" fill="${l.second}"/>
-  <path d="M866 158 L922 156 L976 192 L862 196 Z" fill="url(#${id}g)"/>
-  <path d="M872 166 L926 164" stroke="${l.accent}" stroke-width="3"/>
+  <path d="M18 18 L182 18 L186 44 L14 44 Z" fill="${l.second}"/>
+  <path d="M18 18 L182 18 L186 44 L14 44 Z" fill="url(#${id}g)"/>
+  <path d="M20 30 L180 30" stroke="${carbon}" stroke-width="2" opacity=".6"/>
+  <rect x="10" y="14" width="8" height="34" rx="2" fill="${carbon}"/>
+  <rect x="182" y="14" width="8" height="34" rx="2" fill="${carbon}"/>
+  <path d="M92 40 L108 40 L108 48 L92 48 Z" fill="${l.base}"/>
+
+  <!-- rear wing -->
+  <rect x="34" y="434" width="132" height="30" rx="3" fill="${l.second}"/>
+  <rect x="34" y="434" width="132" height="30" rx="3" fill="url(#${id}g)"/>
+  <path d="M38 446 L162 446" stroke="${carbon}" stroke-width="2" opacity=".6"/>
+  <rect x="28" y="428" width="8" height="42" rx="2" fill="${carbon}"/>
+  <rect x="164" y="428" width="8" height="42" rx="2" fill="${carbon}"/>
+  <rect x="96" y="420" width="8" height="16" fill="${carbon}"/>
+
+  <!-- numbers: nose and engine cover -->
+  <text x="100" y="114" class="car__num car__num--nose" fill="${l.accent}" text-anchor="middle">${number}</text>
+  <text x="100" y="330" class="car__num" fill="${l.accent}" text-anchor="middle">${number}</text>
 </svg>`;
 }

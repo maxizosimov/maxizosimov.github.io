@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Max Izosimov</title>
-    <meta name="description" content="Max Izosimov's pit lane: one garage per project, starting with a daily AI paper." />
+    <meta name="description" content="Max Izosimov's starting grid: one car per project, with a daily AI paper on pole." />
     <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,55 +15,53 @@
     />
   </head>
   <body>
-    <a class="skip" href="#garages">Skip to the garages</a>
+    <a class="skip" href="#grid">Skip to the grid</a>
 
     <header class="hud">
       <a class="mark" href="/" aria-label="Max Izosimov, home">Max Izosimov</a>
-      <nav class="map" aria-label="Garages" data-map></nav>
+      <nav class="nav" aria-label="Sections">
+        <a href="/Newsletter/">Paper</a>
+        <a href="#grid">Grid</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <div class="clocks mono" aria-label="Local times">
         <span><abbr title="Boston">BOS</abbr> <time data-tz="America/New_York">--:--</time></span>
         <span><abbr title="Stockholm">STO</abbr> <time data-tz="Europe/Stockholm">--:--</time></span>
       </div>
     </header>
 
-    <main class="lane" id="lane" tabindex="-1">
-      <section class="entry" aria-labelledby="entry-title">
-        <div class="entry__facade" aria-hidden="true"></div>
-        <div class="entry__sign">
-          <p class="kicker">Pit lane · <span data-count></span> garages</p>
-          <h1 id="entry-title" class="entry__title">Max<br />Izosimov</h1>
-          <p class="entry__lede">
-            Data science and AI engineering, between Boston and Stockholm. Every garage on this lane is a
-            project I actually run. The first one prints a fresh AI paper every hour.
-          </p>
-          <div class="entry__actions">
-            <a class="btn btn--paper" href="/Newsletter/">Read today's paper <span aria-hidden="true">→</span></a>
-            <a class="btn" href="#g1">Walk the pit lane <span aria-hidden="true">↓</span></a>
-          </div>
+    <main>
+      <section class="start" aria-labelledby="start-title">
+        <div class="gantry" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="speed" aria-hidden="true">
-          <span class="speed__sign">80</span>
-          <span class="speed__label">Pit speed</span>
+        <p class="kicker">Starting grid · <span data-count></span> cars</p>
+        <h1 id="start-title" class="start__title">Max Izosimov</h1>
+        <p class="start__lede">
+          Data science and AI engineering, between Boston and Stockholm. Every car on this grid is a project I
+          actually run. On pole: a fresh AI paper, printed every hour.
+        </p>
+        <div class="start__actions">
+          <a class="btn btn--paper" href="/Newsletter/">Read today's paper <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#grid">See the grid <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
-      <div id="garages" class="garages" data-garages></div>
+      <section id="grid" class="grid" aria-label="Projects, in grid order" data-grid></section>
 
-      <section class="exit" id="contact" aria-labelledby="exit-title">
-        <div class="exit__light" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
-        <h2 id="exit-title" class="exit__title">Box box.</h2>
-        <p class="exit__about">
+      <section class="finish" id="contact" aria-labelledby="finish-title">
+        <h2 id="finish-title" class="finish__title">Box box.</h2>
+        <p class="finish__about">
           Born in Stockholm, based in Boston. I studied data science at Northeastern and build AI tools for a
           living. Formula&nbsp;1 on Sundays, hockey stats on weeknights.
         </p>
-        <ul class="exit__links">
+        <ul class="finish__links">
           <li><a class="btn" href="mailto:maxizosimov@gmail.com">Email</a></li>
           <li><a class="btn" href="https://github.com/maxizosimov" rel="me">GitHub</a></li>
           <li><a class="btn" href="https://www.linkedin.com/in/maxim-izosimov/" rel="me">LinkedIn</a></li>
         </ul>
-        <p class="exit__meta mono"><span>© <span data-year></span></span><span data-lap></span></p>
+        <p class="finish__meta mono"><span>© <span data-year></span></span><span data-lap></span></p>
       </section>
-      <div class="wall" aria-hidden="true"></div>
     </main>
 
     <script type="module" src="/src/main.ts"></script>

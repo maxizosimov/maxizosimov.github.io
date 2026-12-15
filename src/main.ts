@@ -2,106 +2,62 @@ import "./style.css";
 import { carSVG } from "./car";
 import { PROJECTS, STATUS_LABEL, type Project } from "./projects";
 
-const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
+const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel);
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/* ---------- garages ---------- */
+/* ---------- the grid: two staggered columns, P1 on pole ---------- */
 
-function garage(p: Project, i: number): string {
+function slot(p: Project, i: number): string {
   const n = i + 1;
+  const side = n % 2 ? "left" : "right";
   const external = p.href && !p.href.startsWith("/");
   const target = external ? ' target="_blank" rel="noopener"' : "";
   const isPaper = p.href === "/Newsletter/";
   const cta = p.href
-    ? `<a class="screen__cta" href="${esc(p.href)}"${target}>${isPaper ? "Read today's paper" : "Open the garage"} <span aria-hidden="true">${external ? "↗" : "→"}</span></a>`
+    ? `<a class="card__cta" href="${esc(p.href)}"${target}>${isPaper ? "Read today's paper" : "Open project"} <span aria-hidden="true">${external ? "↗" : "→"}</span></a>`
     : "";
   const repo = p.repo
-    ? `<a class="screen__repo mono" href="${esc(p.repo)}" target="_blank" rel="noopener">source ↗</a>`
+    ? `<a class="card__repo mono" href="${esc(p.repo)}" target="_blank" rel="noopener">source ↗</a>`
     : "";
-  const paper = isPaper
-    ? `<ol class="screen__news" data-paper-list><li class="screen__empty">Loading the front page…</li></ol>`
-    : "";
+  const news = isPaper ? `<ol class="card__news" data-paper-list></ol>` : "";
   const l = p.livery;
+  // Grid rows are half a slot tall, so each car starts one half-row behind the car ahead.
   return `
-  <article class="garage${isPaper ? " garage--paper" : ""}" id="g${n}" data-garage="${n}"
-    style="--base:${l.base};--second:${l.second};--accent:${l.accent}" aria-labelledby="g${n}-name">
-    <div class="garage__upper" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <header class="board">
-      <span class="board__pos mono">P${n}</span>
-      <h2 class="board__name" id="g${n}-name">${esc(p.name)}</h2>
-      <span class="board__stripe" aria-hidden="true"></span>
-    </header>
-    <div class="bay">
-      <div class="bay__lights" aria-hidden="true"></div>
-      <div class="screen">
-        <p class="screen__status mono"><i class="dot dot--${p.status}"></i>${STATUS_LABEL[p.status]}</p>
-        <p class="screen__what">${esc(p.what)}</p>
-        ${paper}
-        <p class="screen__stack mono">${esc(p.stack)}</p>
-        <div class="screen__foot">${cta}${repo}</div>
-      </div>
-      <div class="bay__floor" aria-hidden="true"></div>
-      <div class="bay__kit" aria-hidden="true">
-        <span class="trolley"></span>
-        <span class="tyres"><i></i><i></i><i></i><i></i></span>
-        <span class="tyres"><i></i><i></i><i></i><i></i></span>
-      </div>
-    </div>
-    <div class="apron">
-      <span class="apron__box" aria-hidden="true"></span>
-      ${p.href ? `<a class="car-link" href="${esc(p.href)}"${target} tabindex="-1" aria-hidden="true">` : "<div class=\"car-link\">"}
+  <article class="pos pos--${side}${isPaper ? " pos--paper" : ""}" id="p${n}" aria-labelledby="p${n}-name"
+    style="--row:${i + 2};--base:${l.base};--second:${l.second}">
+    <div class="box">
+      <span class="box__num mono" aria-hidden="true">${n}</span>
+      ${p.href ? `<a class="box__car" href="${esc(p.href)}"${target} tabindex="-1" aria-hidden="true">` : '<div class="box__car">'}
         ${carSVG(l, String(n), p.name)}
       ${p.href ? "</a>" : "</div>"}
+    </div>
+    <div class="card">
+      <header class="card__head">
+        <span class="card__pos mono">P${n}</span>
+        <h2 class="card__name" id="p${n}-name">${esc(p.name)}</h2>
+        <span class="card__status mono"><i class="dot dot--${p.status}"></i>${STATUS_LABEL[p.status]}</span>
+      </header>
+      <p class="card__what">${esc(p.what)}</p>
+      ${news}
+      <p class="card__stack mono">${esc(p.stack)}</p>
+      <div class="card__foot">${cta}${repo}</div>
     </div>
   </article>`;
 }
 
-function renderGarages() {
-  const root = $("[data-garages]");
+function renderGrid() {
+  const root = $<HTMLElement>("[data-grid]");
   if (!root) return;
-  root.innerHTML = PROJECTS.map(garage).join("");
+  root.style.setProperty("--rows", String(PROJECTS.length + 3));
+  root.innerHTML =
+    `<div class="track" aria-hidden="true"><span class="track__line"></span></div>` + PROJECTS.map(slot).join("");
   const count = $("[data-count]");
   if (count) count.textContent = String(PROJECTS.length);
-
-  const map = $("[data-map]");
-  if (map) {
-    map.innerHTML =
-      `<span class="map__track" aria-hidden="true"><span class="map__car" data-map-car></span></span>` +
-      PROJECTS.map(
-        (p, i) =>
-          `<a href="#g${i + 1}" class="map__stop" data-stop="${i + 1}" style="--c:${p.livery.base}" title="${esc(p.name)}"><span class="mono">P${i + 1}</span></a>`,
-      ).join("");
-  }
 }
 
-/* ---------- horizontal pit lane: wheel, keys, minimap ---------- */
-
-function wireLane() {
-  const garages = [...document.querySelectorAll<HTMLElement>("[data-garage]")];
-  const car = $<HTMLElement>("[data-map-car]");
-  const stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")];
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const t = max > 0 ? scrollY / max : 0;
-    if (car) car.style.setProperty("--t", t.toFixed(4));
-    // the garage under the middle of the screen is "on track"
-    const mid = innerHeight / 2;
-    let active = 0;
-    garages.forEach((g, i) => {
-      const r = g.getBoundingClientRect();
-      if (mid >= r.top && mid < r.bottom && active === 0) active = i + 1;
-    });
-    stops.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.stop) === active));
-    garages.forEach((g, i) => g.classList.toggle("is-active", i + 1 === active));
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
-}
-
-/* ---------- live paper on the P1 screen ---------- */
+/* ---------- live paper on the P1 card ---------- */
 
 interface PaperStory {
   headline: string;
@@ -138,7 +94,14 @@ async function loadPaper() {
   }
 }
 
-/* ---------- clocks + footer ---------- */
+/* ---------- lights out, clocks, footer ---------- */
+
+function lightsOut() {
+  const lights = [...document.querySelectorAll<HTMLElement>(".gantry span")];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  lights.forEach((l, i) => setTimeout(() => l.classList.add("on"), 300 + i * 420));
+  setTimeout(() => lights.forEach((l) => l.classList.remove("on")), 300 + lights.length * 420 + 700);
+}
 
 function tickClocks() {
   document.querySelectorAll<HTMLTimeElement>("time[data-tz]").forEach((el) => {
@@ -157,9 +120,9 @@ function details() {
   if (lap) lap.textContent = `Lap ${day}`;
 }
 
-renderGarages();
-wireLane();
+renderGrid();
 loadPaper();
+lightsOut();
 tickClocks();
 setInterval(tickClocks, 15_000);
 details();

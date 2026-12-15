@@ -1,9 +1,9 @@
-/* Pit lane at night: a row of lit garages, one per project, each with its car on the apron. */
+/* The starting grid at night, seen from above: P1 on pole, cars staggered two-wide behind it. */
 
 :root {
   --night: #0b0c0e;
-  --facade: #17181c;
-  --facade-2: #1f2025;
+  --runoff: #101114;
+  --asphalt: #1d1e22;
   --line: #2a2c32;
   --text: #eceae4;
   --muted: #9a9ca3;
@@ -11,11 +11,11 @@
   --red: #e10600;
   --green: #22c55e;
   --yellow: #f5c400;
-  --asphalt: #1b1c1f;
 
   --paper: #f3f1ec;
   --ink: #121212;
   --ink-2: #5b5953;
+  --rule: #d6d2c9;
 
   --display: "Saira Condensed", "Arial Narrow", sans-serif;
   --sans: "Instrument Sans", "Helvetica Neue", sans-serif;
@@ -23,10 +23,9 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --hud: 52px;
+  --track: 560px;
+  --half: 168px; /* half a grid slot: cars are staggered by this much */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* vertical bands of the scene */
-  --upper: 12%;
-  --bay: 56%;
 }
 
 *,
@@ -84,77 +83,40 @@ a {
   z-index: 10;
   height: var(--hud);
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   padding: 0 24px;
   background: rgba(11, 12, 14, 0.92);
   border-bottom: 1px solid var(--line);
 }
-
 .mark {
+  justify-self: start;
   font: 700 16px/1 var(--display);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding-left: 12px;
   border-left: 4px solid var(--red);
 }
-
-.map {
-  position: relative;
+.nav {
   display: flex;
-  justify-content: space-between;
-  max-width: 640px;
-  width: 100%;
-  justify-self: center;
+  gap: 28px;
 }
-.map__track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--line);
+.nav a {
+  font: 600 13px/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 18px 0 16px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
-.map__car {
-  position: absolute;
-  top: -3px;
-  left: calc(var(--t, 0) * 100%);
-  width: 14px;
-  height: 7px;
-  margin-left: -7px;
-  background: var(--red);
-  border-radius: 2px;
-}
-.map__stop {
-  position: relative;
-  padding: 14px 4px;
-  font-size: 10px;
-  color: var(--faint);
-  transition: color 0.2s;
-}
-.map__stop::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin: -2px 0 0 -2px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 0 1px #6a6c73, 0 0 0 3px var(--night);
-}
-.map__stop span {
-  position: relative;
-  top: -10px;
-}
-.map__stop:hover,
-.map__stop.is-active {
+.nav a:hover {
   color: var(--text);
+  border-color: var(--red);
 }
-
 .clocks {
+  justify-self: end;
   display: flex;
   gap: 16px;
   font-size: 12px;
@@ -166,90 +128,70 @@ a {
   margin-right: 4px;
 }
 
-/* ---------- the lane: rows of garages, top to bottom ---------- */
+/* ---------- start: lights gantry + intro, centred on the track ---------- */
 
-.lane {
-  padding-top: var(--hud);
-  outline: none;
-}
-/* asphalt under everything, painted on each section so it scrolls with them */
-.entry,
-.garage,
-.exit {
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(var(--upper) + var(--bay)),
-    var(--asphalt) calc(var(--upper) + var(--bay)),
-    #16171a 100%
-  );
-}
-/* pit wall at the foot of the lane */
-.wall {
-  height: 56px;
-  background:
-    linear-gradient(#34363d, #34363d) top / 100% 3px no-repeat,
-    linear-gradient(#141518, #0c0d0f);
+.start {
+  padding: calc(var(--hud) + 56px) 24px 56px;
+  text-align: center;
+  background: radial-gradient(60% 80% at 50% 0%, #17181c, transparent 70%);
 }
 
-.garages {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.gantry {
+  display: inline-flex;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 40px;
+  background: #0f1013;
+  border: 1px solid #2a2c33;
+  border-radius: 4px;
+  box-shadow: 0 0 0 6px #0b0c0e, 0 0 0 7px #1c1d22;
 }
-@media (max-width: 1360px) {
-  .garages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .garage:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: 50%;
-    justify-self: center;
-  }
+.gantry span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  background: #08090a;
+  border-radius: 3px;
+}
+.gantry span::before,
+.gantry span::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #241515;
+  transition: background 0.08s, box-shadow 0.08s;
+}
+.gantry span.on::before,
+.gantry span.on::after {
+  background: var(--red);
+  box-shadow: 0 0 14px rgba(225, 6, 0, 0.7);
 }
 
-/* ---------- pit entry ---------- */
-
-.entry {
-  position: relative;
-  height: min(86vh, 820px);
-  min-height: 560px;
-}
-.entry__facade {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--upper) + var(--bay));
-  background:
-    linear-gradient(90deg, var(--night) 10%, transparent 90%),
-    repeating-linear-gradient(90deg, transparent 0 70px, rgba(255, 255, 255, 0.03) 70px 71px),
-    linear-gradient(var(--facade), #101114);
-}
-.entry__sign {
-  position: absolute;
-  left: clamp(24px, 6vw, 96px);
-  right: 12%;
-  top: 8%;
-}
 .kicker {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font: 600 12px/1 var(--display);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--red);
 }
-.entry__title {
+.start__title {
   margin: 0;
-  font: 800 clamp(64px, 10vw, 160px) / 0.82 var(--display);
+  font: 800 clamp(56px, 9vw, 136px) / 0.86 var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
-.entry__lede {
-  max-width: 46ch;
-  margin: 24px 0 28px;
+.start__lede {
+  max-width: 52ch;
+  margin: 22px auto 28px;
   color: var(--muted);
   font-size: 16px;
 }
-.entry__actions {
+.start__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -276,224 +218,203 @@ a {
   border-color: var(--paper);
 }
 
-.speed {
-  position: absolute;
-  right: 9%;
-  top: calc(var(--upper) + var(--bay) - 150px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+/* ---------- the grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--track) minmax(0, 1fr);
+  grid-template-rows: repeat(var(--rows, 11), var(--half));
+  column-gap: 40px;
+  padding: 0 24px;
 }
-.speed::after {
+
+.track {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: relative;
+  background:
+    /* white track edges */
+    linear-gradient(90deg, transparent 16px, rgba(255, 255, 255, 0.75) 16px 20px, transparent 20px calc(100% - 20px), rgba(255, 255, 255, 0.75) calc(100% - 20px) calc(100% - 16px), transparent calc(100% - 16px)),
+    /* faint racing line wear down the middle of each column */
+    linear-gradient(90deg, transparent 20%, rgba(0, 0, 0, 0.16) 25%, transparent 32%, transparent 68%, rgba(0, 0, 0, 0.16) 75%, transparent 80%),
+    var(--asphalt);
+  /* the track fades in from the start and out at the back of the grid */
+  -webkit-mask: linear-gradient(transparent, #000 40px, #000 calc(100% - 160px), transparent);
+  mask: linear-gradient(transparent, #000 40px, #000 calc(100% - 160px), transparent);
+}
+/* kerbs outside the edges */
+.track::before,
+.track::after {
   content: "";
-  width: 4px;
-  height: 120px;
-  background: linear-gradient(#45474e, #2a2c31);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: repeating-linear-gradient(var(--red) 0 30px, #e9e9e9 30px 60px);
+  opacity: 0.85;
 }
-.speed__sign {
+.track::before {
+  left: 0;
+}
+.track::after {
+  right: 0;
+}
+/* start line: chequered band across the track, just ahead of pole */
+.track__line {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: calc(var(--half) * 0.62);
+  height: 18px;
+  background: repeating-conic-gradient(#e9e9e9 0 25%, #111 0 50%) 0 0 / 18px 18px;
+  opacity: 0.9;
+}
+
+.pos {
+  display: contents;
+}
+
+/* the painted grid box and the car in it */
+.box {
+  grid-column: 2;
+  grid-row: var(--row) / span 2;
+  position: relative;
+  z-index: 1;
+  width: 50%;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 7px solid var(--red);
-  background: #f4f4f4;
-  color: #111;
-  font: 800 26px/1 var(--display);
 }
-.speed__label {
-  font: 600 10px/1 var(--display);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--faint);
+.pos--left .box {
+  justify-self: start;
 }
-
-/* the white pit-lane line along the apron */
-.entry::after,
-.garage::after {
+.pos--right .box {
+  justify-self: end;
+}
+/* the white bracket ahead of each car */
+.box::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--upper) + var(--bay) + (100% - var(--upper) - var(--bay)) * 0.6);
-  height: 3px;
-  background: rgba(255, 255, 255, 0.5);
+  top: 10px;
+  left: 18%;
+  right: 18%;
+  height: 26px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 0;
 }
-
-/* ---------- a garage ---------- */
-
-.garage {
-  position: relative;
-  height: clamp(500px, 64vh, 600px);
-  display: grid;
-  grid-template-rows: var(--upper) var(--bay) 1fr;
-}
-
-.garage__upper {
-  position: relative;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 0 18px;
-  background: linear-gradient(var(--facade-2), var(--facade));
-}
-.garage__upper i {
-  flex: 1;
-  height: 38%;
-  background: linear-gradient(#22252c, #191b20);
-  border: 1px solid #2a2d34;
-  border-radius: 1px;
-}
-.garage.is-active .garage__upper i {
-  background: linear-gradient(#2e3139, #1e2026);
-}
-
-.board {
+.box__num {
   position: absolute;
-  top: calc(var(--upper) - 20px);
-  left: 18px;
-  right: 18px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 40px;
-  padding: 0 14px;
-  background: #0e0f12;
-  border: 1px solid #2a2c33;
-  overflow: hidden;
+  top: 46px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
 }
-.board__pos {
+.pos--left .box__num {
+  left: 16px;
+}
+.pos--right .box__num {
+  right: 16px;
+}
+
+.box__car {
+  display: block;
+  width: 118px;
+  margin-top: 30px;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5));
+  transition: transform 0.5s var(--ease);
+}
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.car__num {
+  font: 800 34px/1 var(--display);
+}
+.car__num--nose {
+  font-size: 22px;
+}
+.pos:hover .box__car {
+  transform: translateY(-10px);
+}
+
+/* the card beside the car, outside the track */
+.card {
+  grid-row: var(--row) / span 2;
+  align-self: center;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 16px 18px 14px;
+  background: #121317;
+  border: 1px solid #25272d;
+  border-top: 3px solid var(--base);
+  border-radius: 2px;
+  transition: border-color 0.25s;
+}
+.pos--left .card {
+  grid-column: 1;
+  justify-self: end;
+}
+.pos--right .card {
+  grid-column: 3;
+  justify-self: start;
+}
+/* a thin leader line from the card to its car */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: #2f3138;
+}
+.pos--left .card::after {
+  left: 100%;
+}
+.pos--right .card::after {
+  right: 100%;
+}
+.pos:hover .card {
+  border-color: #3a3c43;
+  border-top-color: var(--base);
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.card__pos {
   font-size: 13px;
   color: var(--muted);
 }
-.garage--paper .board__pos {
+.pos--paper .card__pos {
   color: var(--red);
 }
-.board__name {
+.card__name {
   margin: 0;
-  font: 800 22px/1 var(--display);
-  letter-spacing: 0.06em;
+  font: 800 24px/1 var(--display);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
-.board__stripe {
+.card__status {
   margin-left: auto;
-  align-self: stretch;
-  width: 34%;
-  margin-right: -14px;
-  background: linear-gradient(100deg, transparent 0 14%, var(--base) 14% 64%, var(--second) 64% 82%, var(--accent) 82%);
-}
-
-/* the open bay */
-.bay {
-  position: relative;
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 235, 0.12), transparent 60%),
-    linear-gradient(#202228, #15161a 70%);
-  border-left: 28px solid var(--facade);
-  border-right: 0;
-  overflow: hidden;
-}
-/* team colours on the back wall, very low */
-.bay::before {
-  content: "";
-  position: absolute;
-  inset: 24% 0 auto;
-  height: 18%;
-  background: linear-gradient(90deg, var(--base), var(--second));
-  opacity: 0.1;
-}
-.bay__lights {
-  position: absolute;
-  top: 6%;
-  left: 8%;
-  right: 8%;
-  height: 4px;
-  border-radius: 2px;
-  background: #fffaf0;
-  box-shadow: 0 0 18px 4px rgba(255, 250, 230, 0.22);
-  opacity: 0.7;
-  transition: opacity 0.4s;
-}
-.garage.is-active .bay__lights,
-.garage:hover .bay__lights {
-  opacity: 1;
-}
-.bay__floor {
-  position: absolute;
-  inset: auto 0 0;
-  height: 18%;
-  background: linear-gradient(#2a2c31, #34363c);
-  border-top: 1px solid #3c3f46;
-}
-
-/* kit on the garage floor: a tool trolley and tyres in team-coloured blankets */
-.bay__kit {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 9%;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
-.trolley {
-  width: 18%;
-  height: 54px;
-  margin-right: auto;
-  background:
-    linear-gradient(#0e0f12, #0e0f12) 0 14px / 100% 1px no-repeat,
-    linear-gradient(#0e0f12, #0e0f12) 0 30px / 100% 1px no-repeat,
-    linear-gradient(var(--second), var(--second)) 0 0 / 100% 3px no-repeat,
-    linear-gradient(#2c2e34, #1e2024);
-  border-radius: 2px;
-}
-.tyres {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 11%;
-}
-.tyres i {
-  height: 15px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #0d0d0f 0 8%, var(--base) 8% 92%, #0d0d0f 92%);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.12);
-}
-
-/* the screen on the back wall: what the project is */
-.screen {
-  position: absolute;
-  z-index: 1;
-  top: 13%;
-  left: 9%;
-  right: 9%;
-  padding: 16px 18px 14px;
-  background: rgba(8, 9, 11, 0.94);
-  border: 1px solid #2f3138;
-  border-top: 3px solid var(--base);
-  border-radius: 2px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-}
-.screen__status {
-  margin: 0 0 8px;
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
 }
-.screen__what {
+.card__what {
   margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text);
+  color: #cfcdc7;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
-.screen__stack {
+.card__stack {
   margin: 0 0 12px;
   font-size: 11px;
   color: var(--faint);
 }
-.screen__foot {
+.card__foot {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -501,128 +422,65 @@ a {
   padding-top: 10px;
   border-top: 1px solid #25272d;
 }
-.screen__cta {
+.card__cta {
   font: 700 13px/1 var(--display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.screen__cta span {
+.card__cta span {
   display: inline-block;
   color: var(--red);
   transition: transform 0.25s var(--ease);
 }
-.screen__cta:hover span {
+.card__cta:hover span {
   transform: translateX(4px);
 }
-.screen__repo {
+.card__repo {
   font-size: 11px;
   color: var(--faint);
 }
-.screen__repo:hover {
+.card__repo:hover {
   color: var(--text);
 }
 
-/* P1's screen is a sheet of the paper */
-.garage--paper .screen {
+/* pole sitter's card is a sheet of the paper */
+.pos--paper .card {
   background: var(--paper);
   color: var(--ink);
   border-color: var(--paper);
   border-top-color: var(--red);
 }
-.garage--paper .screen__what {
+.pos--paper .card__what {
   color: var(--ink);
   font: 400 16px/1.4 var(--serif);
 }
-.garage--paper .screen__status,
-.garage--paper .screen__stack,
-.garage--paper .screen__repo {
+.pos--paper .card__status,
+.pos--paper .card__stack,
+.pos--paper .card__repo {
   color: var(--ink-2);
 }
-.garage--paper .screen__foot {
-  border-color: #d6d2c9;
+.pos--paper .card__foot {
+  border-color: var(--rule);
 }
-.screen__news {
+.card__news {
   list-style: none;
   margin: 0 0 10px;
   padding: 0;
 }
-.screen__news li {
+.card__news li {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding: 7px 0;
-  border-top: 1px solid #d6d2c9;
+  border-top: 1px solid var(--rule);
   font: 500 14px/1.3 var(--serif);
 }
-.screen__news a:hover {
+.card__news a:hover {
   color: var(--red);
 }
-.screen__news .mono {
+.card__news .mono {
   font-size: 10px;
   color: var(--ink-2);
-}
-.screen__empty {
-  color: var(--ink-2);
-}
-
-/* the apron: painted pit box and the car */
-.apron {
-  position: relative;
-}
-.apron__box {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 0;
-  height: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  border-top: 0;
-  background: linear-gradient(var(--base), var(--base)) bottom / 100% 5px no-repeat;
-}
-.car-link {
-  position: absolute;
-  z-index: 2;
-  left: 2%;
-  right: 2%;
-  top: 34%;
-  transform: translateY(-91%);
-  display: block;
-}
-.car {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-  transition: transform 0.6s var(--ease);
-}
-.car__num {
-  font: 800 40px/1 var(--display);
-}
-.car__num--nose {
-  font-size: 20px;
-}
-.car__name {
-  font: 700 17px/1 var(--display);
-  letter-spacing: 0.12em;
-  paint-order: stroke;
-  stroke: rgba(0, 0, 0, 0.35);
-  stroke-width: 3px;
-}
-.car .wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.garage:hover .car {
-  transform: translateX(16px);
-}
-.garage:hover .car .wheel {
-  animation: roll 0.6s var(--ease);
-}
-@keyframes roll {
-  to {
-    transform: rotate(140deg);
-  }
 }
 
 .dot {
@@ -630,7 +488,7 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  margin-right: 8px;
+  margin-right: 7px;
   vertical-align: 1px;
 }
 .dot--live {
@@ -649,57 +507,39 @@ a {
   }
 }
 
-/* ---------- pit exit ---------- */
+/* ---------- finish ---------- */
 
-.exit {
+.finish {
   position: relative;
-  padding: 72px clamp(24px, 6vw, 96px) 120px;
-  background: none;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px 120px;
+  text-align: center;
 }
-.exit__light {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  background: #101114;
-  border: 1px solid #2a2c33;
-  border-radius: 4px;
-  margin-bottom: 24px;
-}
-.exit__light i {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #24262b;
-}
-.exit__light i.on {
-  background: var(--green);
-  box-shadow: 0 0 16px rgba(34, 197, 94, 0.55);
-}
-.exit__title {
+.finish__title {
   margin: 0;
-  font: 800 clamp(64px, 9vw, 150px) / 0.85 var(--display);
+  font: 800 clamp(64px, 9vw, 140px) / 0.85 var(--display);
   text-transform: uppercase;
 }
-.exit__about {
+.finish__about {
   max-width: 48ch;
-  margin: 20px 0 24px;
+  margin: 20px auto 24px;
   color: var(--muted);
 }
-.exit__links {
+.finish__links {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin: 0;
   padding: 0;
 }
-.exit__meta {
+.finish__meta {
   position: absolute;
-  z-index: 4;
-  left: clamp(24px, 6vw, 96px);
-  right: clamp(24px, 6vw, 96px);
-  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
   display: flex;
   justify-content: space-between;
   margin: 0;
@@ -707,107 +547,112 @@ a {
   color: var(--faint);
 }
 
-/* ---------- load-in: cars roll into their boxes once ---------- */
+/* ---------- load-in: cars roll up into their boxes once ---------- */
 
-.car {
+.box__car {
   opacity: 0;
-  transform: translateX(-80px);
+  transform: translateY(60px);
 }
-.ready .car {
+.ready .box__car {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.8s var(--ease),
-    transform 1.1s var(--ease);
+    opacity 0.7s var(--ease),
+    transform 1s var(--ease);
+  transition-delay: calc(var(--row) * 0.06s);
 }
-.ready .garage:hover .car {
-  transform: translateX(16px);
-  transition: transform 0.6s var(--ease);
+.ready .pos:hover .box__car {
+  transform: translateY(-10px);
+  transition-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .car,
-  .ready .car,
-  .ready .garage:hover .car {
+  html {
+    scroll-behavior: auto;
+  }
+  .box__car,
+  .ready .box__car {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .garage:hover .car .wheel,
   .dot--live {
     animation: none;
   }
 }
 
-/* ---------- small screens: same lane, swiped ---------- */
+/* ---------- smaller screens ---------- */
 
 @media (max-width: 1100px) {
-  .garages {
-    grid-template-columns: 1fr;
+  :root {
+    --track: 420px;
   }
-  .garage,
-  .garage:last-child:nth-child(odd) {
-    max-width: 760px;
-    width: 100%;
-    justify-self: center;
+  .grid {
+    column-gap: 24px;
   }
-}
-
-@media (max-width: 860px) {
   .clocks {
     display: none;
   }
   .hud {
-    grid-template-columns: auto 1fr;
-    gap: 16px;
-    padding: 0 16px;
-  }
-  .map__stop span {
-    display: none;
+    grid-template-columns: 1fr auto;
   }
 }
 
-@media (max-width: 700px) {
-  :root {
-    --upper: 9%;
-    --bay: 54%;
+/* phones: one column; each car keeps its own strip of track, card underneath */
+@media (max-width: 860px) {
+  .grid {
+    display: block;
+    padding: 0 16px;
   }
-  .garage {
-    height: 560px;
-  }
-  .entry__sign {
-    right: 24px;
-  }
-  .entry__lede {
-    font-size: 15px;
-  }
-  .speed {
+  .track {
     display: none;
   }
-  .screen {
-    left: 6%;
-    right: 6%;
-    top: 11%;
-    padding: 12px 14px;
+  .pos {
+    display: block;
+    margin-bottom: 28px;
   }
-  .screen__what {
-    font-size: 14px;
+  .box {
+    width: 100%;
+    height: 300px;
+    background:
+      linear-gradient(90deg, transparent 14px, rgba(255, 255, 255, 0.7) 14px 17px, transparent 17px calc(100% - 17px), rgba(255, 255, 255, 0.7) calc(100% - 17px) calc(100% - 14px), transparent calc(100% - 14px)),
+      var(--asphalt);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-image: repeating-linear-gradient(var(--red) 0 24px, #e9e9e9 24px 48px) 0 8;
   }
-  .car-link {
-    left: -6%;
-    right: -6%;
-    top: 30%;
+  .pos--left .box {
+    justify-items: start;
+    padding-left: 18%;
   }
-  .trolley {
+  .pos--right .box {
+    justify-items: end;
+    padding-right: 18%;
+  }
+  .box::before {
+    left: auto;
+    right: auto;
+    width: 150px;
+  }
+  .pos--left .box::before {
+    left: calc(18% - 16px);
+  }
+  .pos--right .box::before {
+    right: calc(18% - 16px);
+  }
+  .box__car {
+    width: 104px;
+  }
+  .card,
+  .pos--left .card,
+  .pos--right .card {
+    max-width: none;
+    margin-top: -1px;
+  }
+  .card::after {
     display: none;
   }
-  .garage {
-    overflow: hidden;
-  }
-  .tyres {
-    width: 18%;
-  }
-  .board__name {
-    font-size: 19px;
+  .nav {
+    gap: 18px;
   }
 }
