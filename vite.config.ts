@@ -1,10 +1,10 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
 
+// In dev, /Newsletter/* is proxied to the live paper so the "today" panel shows real headlines.
 export default defineConfig({
-  plugins: [react()],
-  base: '/', // Change this since it's the root domain
-  optimizeDeps: {
-    exclude: ['lucide-react'],
+  server: {
+    proxy: {
+      "/Newsletter": { target: "https://maxizosimov.github.io", changeOrigin: true },
+    },
   },
 });

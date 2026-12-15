@@ -2,12 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-Themed Personal Portfolio Website</title>
+    <title>Max Izosimov</title>
+    <meta name="description" content="Max Izosimov's starting grid: one car per project, with a daily AI paper on pole." />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Saira+Condensed:wght@500;600;700;800&display=swap"
+    />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip" href="#grid">Skip to the grid</a>
+
+    <header class="hud">
+      <a class="mark" href="/" aria-label="Max Izosimov, home">Max Izosimov</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/Newsletter/">Paper</a>
+        <a href="#grid">Grid</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="clocks mono" aria-label="Local times">
+        <span><abbr title="Boston">BOS</abbr> <time data-tz="America/New_York">--:--</time></span>
+        <span><abbr title="Stockholm">STO</abbr> <time data-tz="Europe/Stockholm">--:--</time></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="descent" data-descent aria-labelledby="start-title">
+        <div class="stage">
+          <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+          <div class="cap cap--title" data-show="0,0.06">
+            <p class="kicker">Drop in · scroll</p>
+            <h1 id="start-title" class="start__title">Max Izosimov</h1>
+            <p class="start__lede">Data science and AI engineering, between Boston and Stockholm.</p>
+          </div>
+          <p class="cap" data-show="0.14,0.3">Born in Stockholm. Raised on skis.</p>
+          <p class="cap" data-show="0.36,0.52">Builds AI tools for a living.</p>
+          <p class="cap" data-show="0.58,0.74">Formula&nbsp;1 every Sunday.</p>
+          <div class="cap cap--end" data-show="0.95,1">
+            <h2 class="start__title">Lights out.</h2>
+            <p class="start__lede">And away we go. The grid is below <span aria-hidden="true">↓</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="grid" class="grid" aria-label="Projects, in grid order" data-grid></section>
+
+      <section class="finish" id="contact" aria-labelledby="finish-title">
+        <h2 id="finish-title" class="finish__title">Box box.</h2>
+        <p class="finish__about">
+          Born in Stockholm, based in Boston. I studied data science at Northeastern and build AI tools for a
+          living. Formula&nbsp;1 on Sundays, hockey stats on weeknights.
+        </p>
+        <ul class="finish__links">
+          <li><a class="btn" href="mailto:maxizosimov@gmail.com">Email</a></li>
+          <li><a class="btn" href="https://github.com/maxizosimov" rel="me">GitHub</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/maxim-izosimov/" rel="me">LinkedIn</a></li>
+        </ul>
+        <p class="finish__meta mono"><span>© <span data-year></span></span><span data-lap></span></p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
